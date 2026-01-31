@@ -1,0 +1,704 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unscarred Ad Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+```
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0f0f0f;
+  color: #ece8e1;
+  font-family: 'Outfit', sans-serif;
+  overflow: auto;
+}
+
+.app-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.controls-section {
+  flex: 0 0 400px;
+  background: rgba(163, 59, 92, 0.08);
+  border: 1px solid rgba(163, 59, 92, 0.2);
+  border-radius: 16px;
+  padding: 32px;
+  height: fit-content;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.control-group {
+  margin-bottom: 24px;
+}
+
+.control-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a33b5c;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.control-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ece8e1;
+  margin-bottom: 16px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(163, 59, 92, 0.15);
+}
+
+.control-section-title:first-child {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(163, 59, 92, 0.1);
+  border: 1px solid rgba(163, 59, 92, 0.3);
+  border-radius: 8px;
+  color: #ece8e1;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #a33b5c;
+  background: rgba(163, 59, 92, 0.15);
+  box-shadow: 0 0 0 3px rgba(163, 59, 92, 0.1);
+}
+
+.format-buttons,
+.preset-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn {
+  padding: 10px;
+  background: rgba(163, 59, 92, 0.1);
+  border: 2px solid rgba(163, 59, 92, 0.2);
+  border-radius: 8px;
+  color: #9a958c;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  border-color: rgba(163, 59, 92, 0.4);
+  background: rgba(163, 59, 92, 0.15);
+}
+
+.btn.active {
+  background: linear-gradient(135deg, #a33b5c, #8a2a4a);
+  color: white;
+  border-color: #a33b5c;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.icon-btn {
+  padding: 8px;
+  background: rgba(163, 59, 92, 0.1);
+  border: 2px solid rgba(163, 59, 92, 0.2);
+  border-radius: 8px;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.icon-btn:hover {
+  border-color: rgba(163, 59, 92, 0.4);
+  transform: scale(1.05);
+}
+
+.icon-btn.active {
+  background: linear-gradient(135deg, #a33b5c, #8a2a4a);
+  border-color: #a33b5c;
+  box-shadow: 0 0 0 3px rgba(163, 59, 92, 0.2);
+}
+
+.color-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.color-preset {
+  height: 48px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.color-preset:hover {
+  border-color: rgba(236, 232, 225, 0.3);
+  transform: scale(1.05);
+}
+
+.color-preset.active {
+  border-color: #ece8e1;
+  box-shadow: 0 0 0 3px rgba(236, 232, 225, 0.2);
+}
+
+.download-btn {
+  width: 100%;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #a33b5c, #8a2a4a);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(163, 59, 92, 0.4);
+  margin-top: 32px;
+}
+
+.download-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(163, 59, 92, 0.6);
+}
+
+.download-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.preview-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+}
+
+.preview-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a33b5c;
+  align-self: flex-start;
+}
+
+.ad-preview-wrapper {
+  position: relative;
+  background: linear-gradient(135deg, rgba(163, 59, 92, 0.1), rgba(163, 59, 92, 0.05));
+  border: 2px dashed rgba(163, 59, 92, 0.3);
+  border-radius: 12px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.ad-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.ad-logo {
+  max-width: 200px;
+  max-height: 100px;
+  margin-bottom: 24px;
+  object-fit: contain;
+}
+
+.ad-icon {
+  font-size: 64px;
+  margin-bottom: 24px;
+  line-height: 1;
+}
+
+.ad-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.ad-subheadline {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0 0 32px 0;
+  opacity: 0.9;
+}
+
+.ad-cta {
+  display: inline-block;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, #a33b5c, #8a2a4a);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 30px;
+  border: none;
+  box-shadow: 0 8px 24px rgba(163, 59, 92, 0.4);
+}
+
+.format-info {
+  font-size: 13px;
+  color: #a33b5c;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.file-upload {
+  display: none;
+}
+
+.upload-label {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(163, 59, 92, 0.1);
+  border: 2px dashed rgba(163, 59, 92, 0.3);
+  border-radius: 8px;
+  color: #9a958c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.upload-label:hover {
+  border-color: rgba(163, 59, 92, 0.5);
+  background: rgba(163, 59, 92, 0.15);
+}
+
+.logo-preview-img {
+  width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.3);
+  padding: 8px;
+}
+
+@media (max-width: 1200px) {
+  .app-wrapper {
+    flex-direction: column;
+  }
+
+  .controls-section {
+    flex: none;
+    max-height: none;
+  }
+}
+```
+
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="controls-section">
+
+```
+  <div class="control-section-title">Format</div>
+  <div class="control-group">
+    <div class="format-buttons">
+      <button class="btn active" onclick="setFormat('1080x1080')">1080×1080<br><small>Square</small></button>
+      <button class="btn" onclick="setFormat('1080x1350')">1080×1350<br><small>Portrait</small></button>
+      <button class="btn" onclick="setFormat('1200x628')">1200×628<br><small>Social</small></button>
+      <button class="btn" onclick="setFormat('1920x1080')">1920×1080<br><small>Story</small></button>
+    </div>
+  </div>
+
+  <div class="control-section-title">Quick Presets</div>
+  <div class="control-group">
+    <div class="preset-buttons">
+      <button class="btn" onclick="loadPreset('mirror')">Mirror Quiz</button>
+      <button class="btn" onclick="loadPreset('war')">War Mapping</button>
+      <button class="btn" onclick="loadPreset('ground')">Ground Zero</button>
+      <button class="btn" onclick="loadPreset('fawning')">BPD Reframe</button>
+    </div>
+  </div>
+
+  <div class="control-section-title">Logo</div>
+  <div class="control-group">
+    <label for="logoUpload" class="upload-label">
+      📤 Upload Logo Image
+    </label>
+    <input type="file" id="logoUpload" class="file-upload" accept="image/*" onchange="handleLogoUpload(event)">
+    <img id="logoPreviewImg" class="logo-preview-img" style="display: none;">
+    <button id="removeLogoBtn" class="btn" style="display: none; margin-top: 8px;" onclick="removeLogo()">Remove Logo</button>
+  </div>
+
+  <div class="control-section-title">Icon</div>
+  <div class="control-group">
+    <div class="icon-grid">
+      <button class="icon-btn active" onclick="setIcon('💔')">💔</button>
+      <button class="icon-btn" onclick="setIcon('🔮')">🔮</button>
+      <button class="icon-btn" onclick="setIcon('🗡️')">🗡️</button>
+      <button class="icon-btn" onclick="setIcon('🌹')">🌹</button>
+      <button class="icon-btn" onclick="setIcon('⚔️')">⚔️</button>
+      <button class="icon-btn" onclick="setIcon('🎭')">🎭</button>
+      <button class="icon-btn" onclick="setIcon('👁️')">👁️</button>
+      <button class="icon-btn" onclick="setIcon('🦋')">🦋</button>
+      <button class="icon-btn" onclick="setIcon('🔥')">🔥</button>
+      <button class="icon-btn" onclick="setIcon('💎')">💎</button>
+      <button class="icon-btn" onclick="setIcon('🌙')">🌙</button>
+      <button class="icon-btn" onclick="setIcon('✨')">✨</button>
+    </div>
+    <label class="control-label" style="margin-top: 12px;">Or type custom icon</label>
+    <input type="text" id="customIcon" placeholder="Type any emoji" oninput="setCustomIcon(this.value)">
+  </div>
+
+  <div class="control-section-title">Content</div>
+  <div class="control-group">
+    <label class="control-label">Headline</label>
+    <textarea id="headline" oninput="updateContent()">Tired of chasing connection?</textarea>
+  </div>
+  <div class="control-group">
+    <label class="control-label">Subheadline</label>
+    <textarea id="subheadline" oninput="updateContent()">When your nervous system screams for reassurance</textarea>
+  </div>
+  <div class="control-group">
+    <label class="control-label">CTA Button</label>
+    <input type="text" id="cta" value="Learn More" oninput="updateContent()">
+  </div>
+
+  <div class="control-section-title">Color Presets</div>
+  <div class="control-group">
+    <div class="color-presets">
+      <div class="color-preset active" onclick="setColorPreset('rose')" 
+           style="background: linear-gradient(135deg, #a33b5c, #050507);" 
+           title="Rose Dark"></div>
+      <div class="color-preset" onclick="setColorPreset('burgundy')" 
+           style="background: linear-gradient(135deg, #8B2635, #0a0a0a);" 
+           title="Deep Burgundy"></div>
+      <div class="color-preset" onclick="setColorPreset('plum')" 
+           style="background: linear-gradient(135deg, #6B4984, #0f0a14);" 
+           title="Royal Plum"></div>
+      <div class="color-preset" onclick="setColorPreset('emerald')" 
+           style="background: linear-gradient(135deg, #2F5233, #0a0f0b);" 
+           title="Deep Emerald"></div>
+      <div class="color-preset" onclick="setColorPreset('sapphire')" 
+           style="background: linear-gradient(135deg, #1B3A52, #070d12);" 
+           title="Midnight Sapphire"></div>
+      <div class="color-preset" onclick="setColorPreset('gold')" 
+           style="background: linear-gradient(135deg, #8B6914, #0f0d08);" 
+           title="Antique Gold"></div>
+    </div>
+  </div>
+
+  <div class="control-section-title">Custom Colors</div>
+  <div class="control-group">
+    <label class="control-label">Primary Color</label>
+    <input type="text" id="primaryColor" value="#a33b5c" oninput="updateColors()">
+  </div>
+  <div class="control-group">
+    <label class="control-label">Background Color</label>
+    <input type="text" id="backgroundColor" value="#050507" oninput="updateColors()">
+  </div>
+  <div class="control-group">
+    <label class="control-label">Text Color</label>
+    <input type="text" id="textColor" value="#ece8e1" oninput="updateColors()">
+  </div>
+
+  <button class="download-btn" onclick="downloadAd()">Download Image</button>
+</div>
+
+<div class="preview-section">
+  <div class="preview-label">Live Preview</div>
+  <div class="ad-preview-wrapper">
+    <div class="ad-container" id="adContainer">
+      <img id="adLogo" class="ad-logo" style="display: none;">
+      <div class="ad-icon" id="adIcon">💔</div>
+      <h2 class="ad-headline" id="adHeadline">Tired of chasing connection?</h2>
+      <p class="ad-subheadline" id="adSubheadline">When your nervous system screams for reassurance</p>
+      <button class="ad-cta" id="adCta">Learn More</button>
+    </div>
+  </div>
+  <div class="format-info" id="formatInfo">1080 × 1080 px</div>
+</div>
+```
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    const state = {
+      format: "1080x1080",
+      headline: "Tired of chasing connection?",
+      subheadline: "When your nervous system screams for reassurance",
+      cta: "Learn More",
+      icon: "💔",
+      primaryColor: "#a33b5c",
+      backgroundColor: "#050507",
+      textColor: "#ece8e1",
+      logo: null
+    };
+
+    const formats = {
+      "1080x1080": { w: 1080, h: 1080, label: "1080 × 1080 px" },
+      "1080x1350": { w: 1080, h: 1350, label: "1080 × 1350 px" },
+      "1200x628": { w: 1200, h: 628, label: "1200 × 628 px" },
+      "1920x1080": { w: 1920, h: 1080, label: "1920 × 1080 px" }
+    };
+
+    const colorPresets = {
+      rose: { primary: "#a33b5c", bg: "#050507", text: "#ece8e1" },
+      burgundy: { primary: "#8B2635", bg: "#0a0a0a", text: "#f5e6e8" },
+      plum: { primary: "#6B4984", bg: "#0f0a14", text: "#ede5f2" },
+      emerald: { primary: "#2F5233", bg: "#0a0f0b", text: "#e8f0e9" },
+      sapphire: { primary: "#1B3A52", bg: "#070d12", text: "#e5edf3" },
+      gold: { primary: "#8B6914", bg: "#0f0d08", text: "#f5f0e1" }
+    };
+
+    const presets = {
+      mirror: { headline: "Which mirror are you holding?", sub: "Discover your protective archetype", cta: "Take the Quiz", icon: "🔮" },
+      war: { headline: "Your body knows what happened", sub: "Map the battlefield of your nervous system", cta: "Start Mapping", icon: "⚔️" },
+      ground: { headline: "Where trauma took root", sub: "Understand your Ground Zero framework", cta: "Learn More", icon: "💔" },
+      fawning: { headline: "BPD isn't a personality disorder", sub: "It's chronic fawning at breaking point", cta: "Read More", icon: "🎭" }
+    };
+
+    function render() {
+      const container = document.getElementById('adContainer');
+      const fmt = formats[state.format];
+      
+      container.style.width = fmt.w + 'px';
+      container.style.height = fmt.h + 'px';
+      container.style.backgroundColor = state.backgroundColor;
+      container.style.backgroundImage = `radial-gradient(ellipse 100% 80% at 50% 100%, ${state.primaryColor}40 0%, transparent 60%)`;
+      
+      document.getElementById('adHeadline').textContent = state.headline;
+      document.getElementById('adHeadline').style.color = state.textColor;
+      
+      document.getElementById('adSubheadline').textContent = state.subheadline;
+      document.getElementById('adSubheadline').style.color = state.textColor;
+      
+      document.getElementById('adCta').textContent = state.cta;
+      document.getElementById('adCta').style.background = `linear-gradient(135deg, ${state.primaryColor}, ${darken(state.primaryColor, 20)})`;
+      
+      document.getElementById('adIcon').textContent = state.icon;
+      
+      if (state.logo) {
+        document.getElementById('adLogo').src = state.logo;
+        document.getElementById('adLogo').style.display = 'block';
+        document.getElementById('adIcon').style.display = 'none';
+      } else {
+        document.getElementById('adLogo').style.display = 'none';
+        document.getElementById('adIcon').style.display = 'block';
+      }
+      
+      const size = Math.min(fmt.w, fmt.h);
+      document.getElementById('adHeadline').style.fontSize = (size * 0.044) + 'px';
+      document.getElementById('adSubheadline').style.fontSize = (size * 0.019) + 'px';
+      document.getElementById('adCta').style.fontSize = (size * 0.015) + 'px';
+      document.getElementById('adIcon').style.fontSize = (size * 0.06) + 'px';
+      document.getElementById('adLogo').style.maxWidth = (size * 0.18) + 'px';
+      
+      document.getElementById('formatInfo').textContent = fmt.label;
+    }
+
+    function darken(hex, percent) {
+      const num = parseInt(hex.replace("#", ""), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = Math.max(0, (num >> 16) - amt);
+      const G = Math.max(0, ((num >> 8) & 0x00FF) - amt);
+      const B = Math.max(0, (num & 0x0000FF) - amt);
+      return "#" + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+    }
+
+    function setFormat(fmt) {
+      state.format = fmt;
+      document.querySelectorAll('.format-buttons .btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      render();
+    }
+
+    function setIcon(icon) {
+      state.icon = icon;
+      document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('customIcon').value = '';
+      render();
+    }
+
+    function setCustomIcon(value) {
+      if (value) {
+        state.icon = value;
+        document.querySelectorAll('.icon-btn').forEach(b => b.classList.remove('active'));
+        render();
+      }
+    }
+
+    function updateContent() {
+      state.headline = document.getElementById('headline').value;
+      state.subheadline = document.getElementById('subheadline').value;
+      state.cta = document.getElementById('cta').value;
+      render();
+    }
+
+    function updateColors() {
+      state.primaryColor = document.getElementById('primaryColor').value;
+      state.backgroundColor = document.getElementById('backgroundColor').value;
+      state.textColor = document.getElementById('textColor').value;
+      document.querySelectorAll('.color-preset').forEach(p => p.classList.remove('active'));
+      render();
+    }
+
+    function setColorPreset(preset) {
+      const colors = colorPresets[preset];
+      state.primaryColor = colors.primary;
+      state.backgroundColor = colors.bg;
+      state.textColor = colors.text;
+      
+      document.getElementById('primaryColor').value = colors.primary;
+      document.getElementById('backgroundColor').value = colors.bg;
+      document.getElementById('textColor').value = colors.text;
+      
+      document.querySelectorAll('.color-preset').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+      render();
+    }
+
+    function loadPreset(preset) {
+      const p = presets[preset];
+      state.headline = p.headline;
+      state.subheadline = p.sub;
+      state.cta = p.cta;
+      state.icon = p.icon;
+      
+      document.getElementById('headline').value = p.headline;
+      document.getElementById('subheadline').value = p.sub;
+      document.getElementById('cta').value = p.cta;
+      document.getElementById('customIcon').value = '';
+      
+      document.querySelectorAll('.icon-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === p.icon);
+      });
+      
+      render();
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          state.logo = event.target.result;
+          document.getElementById('logoPreviewImg').src = event.target.result;
+          document.getElementById('logoPreviewImg').style.display = 'block';
+          document.getElementById('removeLogoBtn').style.display = 'block';
+          render();
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function removeLogo() {
+      state.logo = null;
+      document.getElementById('logoUpload').value = '';
+      document.getElementById('logoPreviewImg').style.display = 'none';
+      document.getElementById('removeLogoBtn').style.display = 'none';
+      render();
+    }
+
+    async function downloadAd() {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+      
+      try {
+        const canvas = await html2canvas(document.getElementById('adContainer'), {
+          backgroundColor: null,
+          scale: 2,
+          logging: false,
+          useCORS: true
+        });
+        
+        canvas.toBlob((blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `unscarred-ad-${state.format}-${Date.now()}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          
+          btn.disabled = false;
+          btn.textContent = 'Download Image';
+        }, 'image/png');
+      } catch (err) {
+        console.error('Download failed:', err);
+        alert('Download failed. Try again or screenshot the preview.');
+        btn.disabled = false;
+        btn.textContent = 'Download Image';
+      }
+    }
+
+    // Initialize
+    render();
+  </script>
+
+</body>
+</html>
